@@ -26,7 +26,7 @@ class Computer:
         if mode == 0:   return self.mem[v]
         elif mode == 1: return v
         elif mode == 2: return self.mem[self.base + v]
-        raise ValueError("Invalid mode: {mode}")
+        raise ValueError(f"Invalid mode: {mode}")
     
     def dest(self, offset: int, mode: int) -> int:
         v = self.mem[self.ip + offset]
