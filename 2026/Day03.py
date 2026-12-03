@@ -7,7 +7,7 @@ with open(sys.argv[1]) as f:
 part1 = part2 = 0
 for (r1, c1), (r2, c2) in combinations(trees, 2):
     dr, dc = r2 - r1, c2 - c1
-    if (dr + dc) & 1:   # check if dx + dy is odd
+    if (dr + dc) & 1:   # check if dr + dc is odd
         continue
     sr, sc = r1 + r2, c1 + c2
     if ((sr - dc) // 2, (sc + dr) // 2) in trees and ((sr + dc) // 2, (sc - dr) // 2) in trees: # check for opposite corners
