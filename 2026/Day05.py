@@ -1,4 +1,5 @@
 import sys
+from collections import deque
 from typing import Callable
 
 OPS: dict[str, Callable[[int, str], int]] = {
@@ -19,18 +20,14 @@ def press(lcd: int, b: str) -> int:
 with open(sys.argv[1]) as f:
     buttons = [b.strip("[]") for b in f.read().split()]
 
-reached: set[int] = {0}
-for _ in range(3):
-    for n in reached.copy():
-        for b in buttons:
-            reached.add(press(n, b))
-print(f"Part 1: {sum(reached)}")
+reached = {0: 0}    # nums seen, button presses required
+queue = deque(reached.items())
+while queue:
+    n, p = queue.popleft()
+    for b in buttons:
+        if (r := press(n, b)) <= 9999 and r not in reached:
+            reached[r] = p + 1
+            queue.append((r, p + 1))
 
-presses = 0
-while presses != len(reached):
-    presses = len(reached)
-    for n in reached.copy():
-        for b in buttons:
-            if (x := press(n, b)) <= 9999:
-                reached.add(x)
-print(f"Part 2: {sum(reached)}")
+print(f"Part 1: {sum(k for k, v in reached.items() if v <= 3)}")
+print(f"Part 2: {sum(reached.keys())}")
