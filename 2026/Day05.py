@@ -6,7 +6,7 @@ OPS: dict[str, Callable[[int, str], int]] = {
     "*": lambda x, y: x * int(y),
     "/": lambda x, y: x // int(y),
     "o": lambda x, _: int(oct(x)[2:]),
-    "b": lambda x, _: int(str(x)[:-1]) if str(x)[:-1] else 0
+    "b": lambda x, _: x // 10
 }
 
 def press(lcd: int, b: str) -> int:
