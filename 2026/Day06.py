@@ -41,9 +41,9 @@ print(f"Part 1: {corner_hits.most_common(1)[0][0]}")
 ANCHORS = {1: (47, 30), 2: (29, 59), 3: (56, 35)}   # hard coding in coordinates and target
 TARGET = 2026
 
-# getting all distances from 2 corners arbitrarily selected
-dA = dict(bfs_dist(system, next(iter(corners))))
-dB = dict(bfs_dist(system, next(c for c in corners if dA[c] == size - 1)))
+# getting all distances from 2 corners
+dA = dict(bfs_dist(system, next(iter(corners))))                            # arbitrarily selected
+dB = dict(bfs_dist(system, next(c for c in corners if dA[c] == size - 1)))  # verifying next corner is not diagonal from first
 
 def local(cd1: dict[int, int], cd2: dict[int, int], n: int) -> tuple[int, int]:
     x = (cd1[n] - cd2[n] + size - 1) // 2
