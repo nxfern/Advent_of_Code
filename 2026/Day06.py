@@ -42,8 +42,8 @@ ANCHORS = {1: (47, 30), 2: (29, 59), 3: (56, 35)}   # hard coding in coordinates
 TARGET = 2026
 
 # getting all distances from 2 corners
-dA = dict(bfs_dist(system, next(iter(corners))))                            # arbitrarily selected
-dB = dict(bfs_dist(system, next(c for c in corners if dA[c] == size - 1)))  # verifying next corner is not diagonal from first
+corner_dist1 = dict(bfs_dist(system, next(iter(corners))))                            # arbitrarily selected
+corner_dist2 = dict(bfs_dist(system, next(c for c in corners if corner_dist1[c] == size - 1)))  # verifying next corner is not diagonal from first
 
 def local(cd1: dict[int, int], cd2: dict[int, int], n: int) -> tuple[int, int]:
     x = (cd1[n] - cd2[n] + size - 1) // 2
@@ -59,10 +59,10 @@ def apply_orient(m: tuple[int, int, int, int], p: tuple[int, int], t: tuple[int,
 
 part2 = (-1, -1)
 for m in orientations:
-    pr, pc = apply_orient(m, local(dA, dB, 1))
+    pr, pc = apply_orient(m, local(corner_dist1, corner_dist2, 1))
     t = (ANCHORS[1][0] - pr, ANCHORS[1][1] - pc)
-    if all(apply_orient(m, local(dA, dB, k), t) == v for k, v in ANCHORS.items()):
-        part2 = apply_orient(m, local(dA, dB, TARGET), t)   # if the orientation matches then that's the coord for 2026
+    if all(apply_orient(m, local(corner_dist1, corner_dist2, k), t) == v for k, v in ANCHORS.items()):
+        part2 = apply_orient(m, local(corner_dist1, corner_dist2, TARGET), t)   # if the orientation matches then that's the coord for 2026
         break
 
 print(f"Part 2: {part2}")
